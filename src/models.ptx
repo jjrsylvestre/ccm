@@ -543,7 +543,7 @@ our goal is to recover a formula for the quantity function so that we can make p
 
 </example>
 
-<definition>
+<definition xml:id="definition-models-de-particular-soln">
 	<title>Particular solution to a differential equation</title>
 	<statement><p>
 		A specific function <m> q(t) </m> so that the equality expressed in the differential equation is true for that function and its derivative.
@@ -582,7 +582,7 @@ usually the different solution functions that correspond to different initial co
 but are still all lines).
 </p>
 
-<definition>
+<definition xml:id="definition-models-de-general-soln">
 	<title>General solution to a differential equation</title>
 	<statement><p>
 		A formula involving the independent variable <m> t </m> and one or more parameters,
