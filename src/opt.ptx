@@ -203,7 +203,7 @@ If we take away those two possibilities,
 then we are always guaranteed to have <em>both</em> an absolute maximum and minimum.
 </p>
 
-<definition>
+<definition xml:id="definition-opt-closed-bdd-domain">
 	<title>Closed and bounded domains</title>
 	<statement><p><ol>
 		<li> A domain is called <term>closed</term> if it contains its endpoints. </li>
