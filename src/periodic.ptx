@@ -385,7 +385,7 @@ Here is the graph of <em>angle-versus-<m> x </m>-coordinate</em> formed by this 
 	</image>
 </figure>
 
-<definition>
+<definition xml:id="definition-periodic-cosine">
 	<title>The cosine function</title>
 	<statement><p>
 		Given input value <m> t </m>,
@@ -415,7 +415,7 @@ we arrive at the following graph of <em>angle-versus-<m> y </m>-coordinate</em>.
 </figure>
 
 
-<definition>
+<definition xml:id="definition-periodic-sine">
 	<title>The sine function</title>
 	<statement><p>
 		Given input value <m> t </m>,
