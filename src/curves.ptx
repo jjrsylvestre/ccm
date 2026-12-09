@@ -948,7 +948,7 @@ each graph with an increasing rate exhibits a curve that opens upward,
 whereas each graph with an increasing rate exhibits a curve that opens downward.
 </p>
 
-<definition>
+<definition xml:id="definition-curves-concavity-inflection">
 	<title>Concavity and inflection points</title>
 	<statement><p>
 		Suppose <m> q(t) </m> is a twice-differentiable function on domain <m> a \lt t \lt b </m>.
