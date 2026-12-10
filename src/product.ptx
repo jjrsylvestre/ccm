@@ -20,34 +20,31 @@ respective owners.
 <title>Derivatives of products</title>
 
 <p>
-Let's begin by revisiting <xref ref="pattern-deriv-vertical-shift" />.
-If function <m> q(t) </m> is a vertical scaling of another function <m> p(t) </m>,
-with <m> q(t) = k p(t) </m>,
-then when computing <m> dq/dt </m> at a particular point <m> t = t^\ast </m> we have
-<md>
-	<mrow> \dqdt \amp = \frac{q(t^\ast + dt) - q(t^\ast)}{dt} </mrow>
-	<mrow> \amp = \frac{k p(t^\ast + dt) - k p(t^\ast)}{dt} </mrow>
-	<mrow> \amp = k \frac{p(t^\ast + dt) - p(t^\ast)}{dt} </mrow>
-	<mrow> \amp = k \ddt{p} </mrow>
-</md>.
+Let's begin by revisiting the <xref ref="pattern-deriv-scale" text="custom">Constant Multiple Rule</xref>:
+if a function is vertically scaled,
+its derivative will also be vertically scaled by the same factor.
+That is,
+<md> q(t) = k \, p(t) \qquad\implies\qquad \dqdt = k \, \ddt{p} </md>.
+</p>
+
+<p>
 What if the scale factor <m> k </m> isn't actually constant,
 but itself is varying?
-<md> q(t) = k(t) p(t) </md>
-Over the very short time interval <m> t^\ast \le t \le t^\ast + dt </m>
-(or <m> t^\ast + dt \le t \le t^\ast </m>,
-if <m> dt </m> is negative),
+That is, suppose
+<md> q(t) = k(t) p(t) </md>.
+Over the very short time interval <m> t^\ast \le t \le t^\ast + \change{t} </m>
+(or <m> t^\ast + \change{t} \le t \le t^\ast </m>,
+if <m> \change{t} </m> is negative),
 we might assume that <m> k(t) </m> is approximately constant:
-<md><mrow>
-	k(t) \amp \approx k^\ast = k(t^\ast)
-	\amp
-	\amp\text{for all}
-	\amp
-	t^\ast \amp \le t \le t^\ast + dt
-</mrow></md>.
-Then a small variation in <m> t </m> causes a small variation in <m> p(t) </m>,
-which causes a variation of approximately
-<md> k^\ast \cdot \ddt{p} </md>
-in <m> q(t) </m>.
+<md> k(t) \approx k^\ast = k(t^\ast) </md>
+for all <m> t </m> between <m> t^\ast</m> and <m> t^\ast + \change{t} </m>.
+The small variation <m> \change{t} </m> in <m> t </m>
+(between <m> t = t^\ast </m> to <m> t = t^\ast + \change{t} </m>)
+causes a small variation <m> \change{p} </m> in <m> p(t) </m>.
+Our approximation <m> k(t) \approx k^\ast </m> lets us approximate <m> q(t) \approx k^\ast p(t) </m>,
+so that the small variation in <m> p(t) </m> correspondingly causes a small variation <m> {(\change{q})}_1 </m> in <m> q(t) </m>,
+which we <em> approximate </em> as
+<md> {(\change{q})}_1 \approx k^\ast \cdot \change{p} </md>.
 But <m> k(t) </m> isn't actually constant <mdash />
 a small variation in <m> k(t) </m> also causes a small variation in <m> q(t) </m>.
 So what if we turn this around,
@@ -55,21 +52,26 @@ and consider <md> q(t) = p(t) k(t) </md>
 as a vertical scaling of <m> k(t) </m> with varying scale factor <m> p(t) </m>?
 Then just as before,
 we might now assume that <m> p(t) </m> is approximately constant:
-<md><mrow>
-	p(t) \amp \approx p^\ast = p(t^\ast)
-	\amp
-	\amp\text{for all}
-	\amp
-	t^\ast \amp \le t \le t^\ast + dt
-</mrow></md>.
-And then a small variation in <m> t </m> causes a small variation in <m> k(t) </m>,
-which causes a variation of approximately
-<md> p^\ast \cdot \ddt{k} </md>
-in <m> q(t) </m>.
-To get the total variation in <m> q(t) </m>,
-we should add these variations together:
+<md> p(t) \approx p^\ast = p(t^\ast) </md>
+for all <m> t </m> between <m> t^\ast</m> and <m> t^\ast + \change{t} </m>.
+The small variation <m> \change{t} </m> in <m> t </m> causes a small variation <m> \change{k} </m> in <m> k(t) </m>.
+And similarly to before,
+this causes a corresponding small variation <m> {(\change{q})}_2 </m> in <m> q(t) </m>,
+which we <em> approximate </em> as
+<md> {(\change{q})}_2 \approx p^\ast \cdot \change{k} </md>.
+When <m> k </m> and <m> p </m> <em> both </em> vary,
+they both contribute to a corresponding variation in <m> q </m>,
+which we approximate as the sum of the approximate variations caused individually:
+<md> \change{q} \approx {(\change{q})}_1 + {(\change{q})}_2 = k^\ast \cdot \change{p} + p^\ast \cdot \change{k} </md>.
+To get the approximate average rate of variation,
+divide by the duration <m> \change{t} </m>:
+<md> \slope{q}{t} \approx k^\ast \cdot \slope{p}{t} + p^\ast \cdot \slope{k}{t} </md>.
+We will verify in this chapter that,
+in the limit <m> \change{t} \to 0 </m>,
+this approximation becomes exact,
+so that
 <md> \dqdt = k^\ast \cdot \ddt{p} + p^\ast \cdot \ddt{k} </md>.
-Since this is true at all points <m> t = t^\ast </m>,
+And since this is true at all points <m> t = t^\ast </m>,
 we may as well just write
 <md> \dqdt = k(t) \, \ddt{p} + p(t) \, \ddt{k} </md>.
 </p>
@@ -78,63 +80,73 @@ we may as well just write
 	<title>Product Rule</title>
 
 	<statement><p>
-		If functions <m> f </m> and <m> g </m> are both differentiable,
-		then so is the product function <m> q(t) = f(t) g(t) </m>,
-		with <md> q'(t) = f(t) g'(t) + f'(t) g(t) </md>.
+		If functions <m> u(t) </m> and <m> v(t) </m> are both differentiable,
+		then so is the product function <m> q(t) = u(t) v(t) </m>,
+		with <md> q'(t) = u(t) v'(t) + u'(t) v(t) </md>.
 		If differential notation,
-		<md> \dqdt = f \cdot \ddt{g} + \ddt{f} \cdot g </md>.
+		<md> \ddt{(u v)} = u \cdot \ddt{v} + \ddt{u} \cdot v </md>.
 	</p></statement>
 
 	<proof><p>
-		First, we have <md> q(t + dt) = f(t + dt) g(t + dt) </md>.
 		To compute <m> dq/dt </m>,
-		we compute the difference of <m> q(t + dt) </m> and <m> q(t) </m>,
-		and divide by <m> dt </m>.
-		But in that difference calculation,
+		as usual we approximate by the difference quotient <m> \inlineslope{q}{t} </m>,
+		where <m> \change{q} = q(t + \change{t}) - q(t) </m>,
+		and then let <m> \change{t} \to 0 </m>.
+		But in computing the difference <m> \change{q} </m>,
 		the result won't change if we <q>vertically shift</q> both terms by the same amount:
 		<md>
-			\bigl[ q(t + dt) - C \bigr]
+			\bigl[ q(t + \change{t}) - C \bigr]
 			- \bigl[ q(t) - C \bigr]
-			= q(t + dt) - q(t)
+			= q(t + \change{t}) - q(t)
+			= \change{q}
 		</md>.
-		Using <m> C = f(t + dt) g(t) </m>,
+		Using <m> C = u(t + \change{t}) v(t) </m>,
 		we have
 		<md>
 			<mrow>
-				q(t + dt) - C \amp = f(t + dt) g(t + dt) - f(t + dt) g(t)
+				q(t + \change{t}) - C \amp = u(t + \change{t}) v(t + \change{t}) - u(t + \change{t}) v(t)
 			</mrow>
 			<mrow>
-				\amp = f(t + dt) \bigl[ g(t + dt) - g(t) \bigr]
+				\amp = u(t + \change{t}) \bigl[ v(t + \change{t}) - v(t) \bigr]
 			</mrow>
 			<mrow></mrow>
 			<mrow>
-				q(t) - C \amp = f(t) g(t) - f(t + dt) g(t)
+				q(t) - C \amp = u(t) v(t) - u(t + \change{t}) v(t)
 			</mrow>
 			<mrow>
-				\amp = \bigl[ f(t) - f(t + dt) \bigr] g(t)
+				\amp = \bigl[ u(t) - u(t + \change{t}) \bigr] v(t)
 			</mrow>
 		</md>.
 		By the algebra rules of fractions,
-		we may divide each of these by <m> dt </m> before subtracting:
+		we may divide each of these by <m> \change{t} </m> before subtracting:
 		<md>
-			<mrow> \frac{q(t + dt) - C}{dt} \amp = f(t + dt) \cdot \frac{g(t + dt) - g(t)}{dt} </mrow>
-			<mrow> \amp = f(t + dt) \cdot \ddt{g} </mrow>
+			<mrow> \frac{q(t + \change{t}) - C}{\change{t}} \amp = u(t + \change{t}) \cdot \frac{v(t + \change{t}) - v(t)}{\change{t}} </mrow>
+			<mrow> \amp = u(t + \change{t}) \cdot \slope{v}{t} </mrow>
 			<mrow></mrow>
-			<mrow> \frac{q(t) - C}{dt} \amp = \frac{f(t) - f(t + dt)}{dt} \cdot g(t) </mrow>
-			<mrow> \amp = - \ddt{f} \cdot g(t) </mrow>
+			<mrow> \frac{q(t) - C}{\change{t}} \amp = \frac{u(t) - u(t + \change{t})}{\change{t}} \cdot v(t) </mrow>
+			<mrow> \amp = - \slope{u}{t} \cdot v(t) </mrow>
 		</md>.
-		So then we have
+		Combining these,
+		we have
 		<md>
-			<mrow> \frac{q(t + dt) - q(t)}{dt} \amp = \frac{q(t + dt) - C}{dt} - \frac{q(t) - C}{dt} </mrow>
-			<mrow> \amp = f(t + dt) \cdot \ddt{g} - \left( - \ddt{f} \cdot g(t) \right) </mrow>
-			<mrow> \amp = f(t + dt) \cdot \ddt{g} + \ddt{f} \cdot g(t) </mrow>
-		</md>
-		Finally, since <m> f </m> is assumed to be differentiable,
-		it must be continuous,
+			<mrow> \slope{q}{t} \amp = \frac{q(t + \change{t}) - q(t)}{\change{t}}                        </mrow>
+			<mrow> \amp = \frac{q(t + \change{t}) - C}{\change{t}} - \frac{q(t) - C}{\change{t}}          </mrow>
+			<mrow> \amp = u(t + \change{t}) \cdot \slope{v}{t} - \left( - \slope{u}{t} \cdot v(t) \right) </mrow>
+			<mrow> \amp = u(t + \change{t}) \cdot \slope{v}{t} + \slope{u}{t} \cdot v(t)                  </mrow>
+		</md>.
+		Now, as <m> u </m> and <m> v </m> are assumed to be differentiable,
+		we have both
+		<md><mrow> \slope{u}{t} \amp \to \ddt{u} \text{,} \amp \slope{v}{t} \amp\to \ddt{v} </mrow></md>
+		as <m> \change{t} \to 0 </m>.
+		Furthermore, <m> u </m> must be continuous as well (<xref ref="pattern-avg-rate-diff-implies-cont" />),
 		and so
-		<md> dt \approx 0 \qquad\implies\qquad f(t + dt) \approx f(t) </md>.
-		From this, we have
-		<md> \dqdt = f(t) \cdot \ddt{g} + \ddt{f} \cdot g(t) </md>,
+		<md> \change{t} \to 0 \qquad\implies\qquad u(t + \change{t}) \to u(t) </md>.
+		Applying the <xref ref="pattern-limits-laws" text="title" /> to our last expression for <m> \inlineslope{q}{t} </m> above,
+		we have
+		<md> \slope{q}{t} = u(t + \change{t}) \cdot \slope{v}{t} + \slope{u}{t} \cdot v(t) \to u(t) \cdot \ddt{v} + \ddt{u} \cdot v(t) </md>
+		as <m> \change{t} \to 0 </m>,
+		from which we conclude that
+		<md> \dqdt = u(t) \cdot \ddt{v} + \ddt{u} \cdot v(t) </md>,
 		as required.
 	</p></proof>
 
@@ -145,7 +157,7 @@ we may as well just write
 	<p>
 	Use <xref ref="procedure-chain-log-diff" text="title" />
 	instead of the Product Rule to compute
-	<md> \opddt \, \bbrac{ f(t) g(t) } </md>,
+	<md> \opddt \, \bbrac{ u(t) v(t) } </md>,
 	and simplify until you obtain the same formula as in <xref ref="pattern-product-rule" />.
 	</p>
 </exercise>
@@ -160,7 +172,9 @@ we may as well just write
 
 		<li>
 			<title>Derivative of product <m> t \ln\abs{t} </m></title>
-			<p><md>
+			<p>
+			Using <m> u(t) = t </m> and <m> v(t) = \ln\abs{t} </m>:
+			<md>
 				<mrow>
 					\opddt \bbrac{ t \ln\abs{t} }
 					\amp
@@ -169,12 +183,15 @@ we may as well just write
 				</mrow>
 				<mrow> \amp = t \cdot \frac{1}{t} + 1 \cdot \ln\abs{t} </mrow>
 				<mrow> \amp = 1 + \ln\abs{t} </mrow>
-			</md></p>
+			</md>.
+			</p>
 		</li>
 
 		<li>
 			<title>Derivative of product <m> e^t \tan(t) </m></title>
-			<p><md>
+			<p>
+			Using <m> u(t) = e^t </m> and <m> v(t) = \tan(t) </m>:
+			<md>
 				<mrow>
 					\opddt \bbrac{ e^t \tan(t) }
 					\amp
@@ -183,7 +200,8 @@ we may as well just write
 				</mrow>
 				<mrow> \amp = e^t \sec^2(t) + e^t \cdot \tan(t) </mrow>
 				<mrow> \amp = e^t \bbrac{\sec^2(t) + \tan(t)} </mrow>
-			</md></p>
+			</md>.
+			</p>
 		</li>
 
 		<li>
@@ -196,7 +214,9 @@ we may as well just write
 			</p>
 
 			<p>
-			Set <m> u = t^2 </m>.
+			Set <m> u = t </m>, <m> v = \sin(t^2) </m>, and <m> w = t^2 </m>,
+			so that <m> v = \sin(w) </m>.
+			Then
 			<md>
 				<mrow>
 					\opddt \bbrac{ t \sin(t^2) }
@@ -206,10 +226,10 @@ we may as well just write
 				</mrow>
 				<mrow>
 					\amp
-					= t \cdot \ddu{\bbrac{ \sin(u) }} \cdot \dudt
+					= t \cdot \dd{\bbrac{ \sin(w) }}{w} \cdot \ddt{w}
 					+ 1 \cdot \sin(t^2)
 				</mrow>
-				<mrow> \amp = t \cos(u) \cdot (2 t) + 1 \cdot \sin(t^2) </mrow>
+				<mrow> \amp = t \cos(w) \cdot (2 t) + 1 \cdot \sin(t^2) </mrow>
 				<mrow> \amp = 2 t^2 \cos(t^2) + \sin(t^2) </mrow>
 			</md>
 			</p>
