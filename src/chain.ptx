@@ -153,30 +153,30 @@ as expressing <m> V </m> as a function of the independent variable <m> D </m>:
 Now,
 <md> \slope{V}{t} = \slope{V}{D} \cdot \slope{D}{t} </md>
 is true for all average rate calculations.
-So if <m> V </m> is differentiable as a function of <m> D </m>,
+And, as <m> \change{t} \to 0 </m>,
+so also will <m> \change{D} \to 0 </m>,
+thus if <m> V </m> is differentiable as a function of <m> D </m>,
 and <m> D </m> is differentiable as a function of <m> t </m>,
-then for small enough <m> \change{t} </m> and small enough <m> \change{D} </m>,
-we have
-<md><mrow xml:id="equation-chain-volume-vs-diameter-slopes" tag="star">
-	\funceval{\dd{V}{D}}{D = D^\ast} \amp \approx \slope{V}{D}
-	\amp
-	\funceval{\ddt{D}}{t = t^\ast} \amp \approx \slope{D}{t}
-</mrow></md>
-(where <m> D^\ast </m> represents the diameter at time <m> t = t^\ast </m>),
-giving us
-<md xml:id="equation-chain-volume-vs-diameter-derivs" tag="dstar">
+then we have both
+<md><mrow>
+	\slope{V}{D} \to \funceval{\dd{V}{D}}{D = D^\ast} \text{,}
+	\quad
+	\slope{D}{t} \to \funceval{\ddt{D}}{t = t^\ast}
+	\qquad \text{as } \change{t} \to 0
+</mrow></md>,
+where <m> D^\ast </m> represents the diameter at time <m> t = t^\ast </m>.
+So on the one hand we have
+<md> \slope{V}{t} \to \funceval{\ddt{V}}{t = t^\ast} \qquad \text{as } \change{t} \to 0 </md>,
+and on the other we have
+<md>
 	\slope{V}{t}
-	\approx
+	= \slope{V}{D} \cdot \slope{D}{t}
+	\to
 	\left( \funceval{\dd{V}{D}}{D = D^\ast} \right)
 	\left( \funceval{\ddt{D}}{t = t^\ast}   \right)
-</md>
-The derivative value
-<md> \funceval{\ddt{V}}{t = t^\ast} </md>
-is defined to be a value that <m> \inlineslope{V}{t} </m> values can be made arbitrarily close to by taking <m> \change{t} </m> small enough.
-As the approximations in <xref ref="equation-chain-volume-vs-diameter-slopes" /> become better the smaller we take <m> \change{t} </m>
-(because this also makes <m> \change{D} </m> smaller),
-we can say that the approximation in <xref ref="equation-chain-volume-vs-diameter-derivs" /> becomes better the smaller we take <m> \change{t} </m>,
-and we conclude that
+	\qquad \text{as } \change{t} \to 0
+</md>.
+Equating these two limit results leads to
 <md>
 	\funceval{\ddt{V}}{t = t^\ast}
 	= \left( \funceval{\dd{V}{D}}{D = D^\ast} \right)
